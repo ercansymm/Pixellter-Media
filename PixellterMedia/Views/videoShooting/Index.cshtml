@@ -1,0 +1,985 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Video Çekim Hizmetleri";
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 70px 0 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        line-height: 1.2;
+        color: rgb(240,119,2);
+    }
+
+    .hero-section p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb-custom a:hover {
+                color: rgb(240,119,2);
+                text-decoration: underline;
+            }
+
+        .breadcrumb-custom .active {
+            color: rgb(240,119,2);
+        }
+
+    /* Overview Section */
+    .overview-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            border-radius: 2px;
+        }
+
+    .overview-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* Features Section */
+    .features-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .feature-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .feature-box:hover .feature-icon {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .feature-box h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .feature-box p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Video Types Section */
+    .video-types-section {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .video-type-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+        .video-type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+    .video-type-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .video-type-content {
+        padding: 25px;
+    }
+
+        .video-type-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .video-type-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+        .video-type-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .video-type-content ul li {
+                padding: 7px 0;
+                color: #555;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+            }
+
+                .video-type-content ul li i {
+                    color: rgb(240,119,2);
+                    font-size: 0.75rem;
+                    margin-right: 10px;
+                    width: 14px;
+                }
+
+    /* Process Section */
+    .process-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .process-step {
+        position: relative;
+        padding: 25px 25px 25px 85px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+        .process-step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+            .process-step:hover .process-number {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+    .process-number {
+        position: absolute;
+        top: 50%;
+        left: 25px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(240,119,2,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .process-step h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Equipment Section */
+    .equipment-section {
+        padding: 60px 0;
+        background: #2c2c2c;
+        color: white;
+    }
+
+        .equipment-section .section-title {
+            color: white;
+        }
+
+            .equipment-section .section-title::after {
+                background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            }
+
+    .equipment-item {
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+    }
+
+        .equipment-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgb(240,119,2);
+            transform: translateY(-5px);
+        }
+
+            .equipment-item:hover .equipment-icon {
+                transform: scale(1.1);
+            }
+
+    .equipment-icon {
+        font-size: 2.5rem;
+        margin-bottom: 18px;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .equipment-item h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .equipment-item p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding: 18px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .benefit-item:hover {
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+            .benefit-item:hover .benefit-check {
+                transform: scale(1.1);
+            }
+
+    .benefit-check {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .benefit-item p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    /* Stats Section */
+    .stats-section {
+        padding: 50px 0;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 18px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        opacity: 0.95;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #2c2c2c;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    .cta-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 14px 40px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(240,119,2,0.3);
+        border: none;
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,119,2,0.4);
+            color: white;
+        }
+
+    /* Responsive Adjustments */
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .hero-section p {
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .process-step {
+        padding: 25px;
+        padding-left: 85px;
+    }
+
+    @@media (max-width: 992px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .overview-section, .features-section, .video-types-section, .process-section, .equipment-section, .benefits-section {
+            padding: 50px 0;
+        }
+
+        .stats-section {
+            padding: 45px 0;
+        }
+
+        .cta-section {
+            padding: 50px 0;
+        }
+
+        .video-type-image {
+            height: 180px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .equipment-icon {
+            font-size: 2.2rem;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0 35px;
+        }
+
+        .overview-section, .features-section, .video-types-section, .process-section, .equipment-section, .benefits-section {
+            padding: 40px 0;
+        }
+
+        .stats-section {
+            padding: 40px 0;
+        }
+
+        .cta-section {
+            padding: 45px 0;
+        }
+
+        .process-step {
+            padding: 70px 20px 20px 20px;
+        }
+
+        .process-number {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .video-type-image {
+            height: 160px;
+        }
+
+        .video-type-content {
+            padding: 20px;
+        }
+
+            .video-type-content h4 {
+                font-size: 1.1rem;
+            }
+
+            .video-type-content p {
+                font-size: 0.9rem;
+            }
+
+            .video-type-content ul li {
+                font-size: 0.85rem;
+                padding: 6px 0;
+            }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+            padding: 25px 20px;
+        }
+
+            .feature-box h4 {
+                font-size: 1.1rem;
+            }
+
+            .feature-box p {
+                font-size: 0.9rem;
+            }
+
+        .equipment-item {
+            padding: 20px;
+        }
+
+        .equipment-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .equipment-item h5 {
+            font-size: 1rem;
+        }
+
+        .equipment-item p {
+            font-size: 0.85rem;
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+            .benefit-item p {
+                font-size: 0.9rem;
+            }
+
+        .stat-number {
+            font-size: 1.8rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            padding: 15px;
+        }
+
+        .cta-section h2 {
+            font-size: 1.6rem;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            padding: 0 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+        }
+
+        .section-title::after {
+            width: 45px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-section {
+            padding: 40px 0 30px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.85rem;
+        }
+
+        .overview-section, .features-section, .video-types-section, .process-section, .equipment-section, .benefits-section {
+            padding: 35px 0;
+        }
+
+        .stats-section {
+            padding: 35px 0;
+        }
+
+        .overview-text {
+            font-size: 0.95rem;
+        }
+
+        .video-type-content {
+            padding: 18px;
+        }
+
+        .feature-box {
+            padding: 20px 15px;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .equipment-item {
+            padding: 18px;
+        }
+
+        .equipment-icon {
+            font-size: 1.8rem;
+        }
+
+        .process-step {
+            padding: 65px 15px 15px 15px;
+            margin-bottom: 20px;
+        }
+
+            .process-step h5 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+        .stat-number {
+            font-size: 1.6rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+        }
+
+        .cta-section {
+            padding: 40px 0;
+        }
+
+            .cta-section h2 {
+                font-size: 1.4rem;
+            }
+
+        .cta-btn {
+            padding: 11px 30px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Services")">Hizmetler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Video Çekim Hizmetleri</li>
+            </ol>
+        </nav>
+        <div class="hero-content">
+            <h1>Video Çekim Hizmetleri</h1>
+            <p>Profesyonel ekipman ve deneyimli ekibimizle markanızın hikayesini en etkileyici şekilde görselleştiriyoruz. 4K kalitede, yaratıcı ve etkili video prodüksiyon çözümleri.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Overview Section -->
+<div class="overview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Profesyonel Video Prodüksiyon</h2>
+                <div class="overview-text">
+                    <p>Video içerik, günümüzün en güçlü pazarlama aracıdır. Markanızın mesajını etkili bir şekilde iletmek, hedef kitlenizle duygusal bağ kurmak ve akılda kalıcı bir etki yaratmak için profesyonel video prodüksiyon hizmetleri sunuyoruz.</p>
+                    <p class="mt-3">Kurumsal tanıtım filmlerinden ürün çekimlerine, etkinlik kayıtlarından drone görüntülerine kadar geniş bir yelpazede hizmet veriyoruz. Her projede en son teknoloji ekipmanları kullanarak 4K kalitede, sinematik ve etkileyici görüntüler üretiyoruz.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80"
+                     alt="Video Çekim Hizmetleri" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Hizmet Özelliklerimiz</h2>
+            <p class="text-secondary mt-4">Profesyonel video prodüksiyonun tüm unsurları</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4>4K Kalite Çekim</h4>
+                    <p>En son teknoloji kameralar ve ekipmanlarla ultra HD kalitede çekimler yapıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h4>Profesyonel Kurgu</h4>
+                    <p>Uzman kurgu ekibimizle videolarınızı en etkili şekilde düzenliyor ve sunuyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4>Renk Düzeltme</h4>
+                    <p>Sinematik görünüm için profesyonel renk düzeltme ve grading işlemleri uyguluyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h4>Ses Tasarımı</h4>
+                    <p>Yüksek kaliteli ses kaydı, müzik seçimi ve ses efektleri ile videolarınızı zenginleştiriyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-helicopter"></i>
+                    </div>
+                    <h4>Drone Çekimleri</h4>
+                    <p>Havadan etkileyici görüntüler için profesyonel drone çekim hizmetleri sunuyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Hızlı Teslimat</h4>
+                    <p>Projenizin aciliyetine göre hızlı ve kaliteli teslimat garantisi veriyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video Types Section -->
+<div class="video-types-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Video Türlerimiz</h2>
+            <p class="text-secondary mt-4">Her ihtiyaca uygun özel video prodüksiyon çözümleri</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?auto=format&fit=crop&w=800&q=80"
+                         alt="Ürün Çekimi" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>Ürün Tanıtım Videoları</h4>
+                        <p>Ürünlerinizi tüm detaylarıyla sergileyen, özellikleri vurgulayan profesyonel çekimler.</p>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> 360 derece ürün görünümü</li>
+                            <li><i class="fas fa-chevron-right"></i> Özellik vurguları</li>
+                            <li><i class="fas fa-chevron-right"></i> Kullanım senaryoları</li>
+                            <li><i class="fas fa-chevron-right"></i> Detay çekimler</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+                         alt="Etkinlik Çekimi" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>Etkinlik & Organizasyon</h4>
+                        <p>Seminer, konferans, lansman ve özel etkinliklerinizin profesyonel video kayıtları.</p>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> Çoklu kamera kullanımı</li>
+                            <li><i class="fas fa-chevron-right"></i> Canlı yayın desteği</li>
+                            <li><i class="fas fa-chevron-right"></i> Özet video hazırlama</li>
+                            <li><i class="fas fa-chevron-right"></i> Röportaj çekimleri</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1473163928189-364b2c4e1135?auto=format&fit=crop&w=800&q=80"
+                         alt="Drone Çekim" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>Havadan Drone Çekimleri</h4>
+                        <p>Etkileyici hava görüntüleri ile projelerinizi farklı bir perspektiften sergileyin.</p>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> 4K kalite hava görüntüleri</li>
+                            <li><i class="fas fa-chevron-right"></i> Geniş alan çekimleri</li>
+                            <li><i class="fas fa-chevron-right"></i> Sinematik hareketler</li>
+                            <li><i class="fas fa-chevron-right"></i> Gayrimenkul ve inşaat takibi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"
+                         alt="Sosyal Medya" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>Sosyal Medya İçerikleri</h4>
+                        <p>Instagram Reels, TikTok, YouTube Shorts için özel formatlanmış kısa videolar.</p>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> Platform optimizasyonu</li>
+                            <li><i class="fas fa-chevron-right"></i> Trend odaklı içerikler</li>
+                            <li><i class="fas fa-chevron-right"></i> Viral potansiyel analizi</li>
+                            <li><i class="fas fa-chevron-right"></i> Hızlı montaj ve teslimat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Benefits Section -->
+<div class="benefits-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Neden Bizi Tercih Etmelisiniz?</h2>
+                <p class="text-secondary mt-4 mb-4">Video prodüksiyonunda fark yaratan özelliklerimiz</p>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Deneyimli Ekip:</strong> 8+ yıllık video prodüksiyon deneyimi ile yüzlerce başarılı projeye imza attık.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Son Teknoloji:</strong> 4K kameralar, profesyonel lensler ve drone ekipmanları ile çalışıyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Yaratıcı Yaklaşım:</strong> Her proje için özgün konseptler geliştiriyor, sıradanlıktan uzak duruyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Hızlı ve Güvenilir:</strong> Belirlenen tarihlere titizlikle uyuyor, zamanında teslimat garantisi veriyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Uygun Fiyat:</strong> Kaliteden ödün vermeden rekabetçi fiyatlarla profesyonel hizmet sunuyoruz.</p>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?auto=format&fit=crop&w=800&q=80"
+                     alt="Profesyonel Video Çekim" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Tamamlanan Proje</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Mutlu Müşteri</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Yıllık Deneyim</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">4K</div>
+                    <div class="stat-label">Ultra HD Kalite</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2>Projeniz İçin Görüşelim!</h2>
+        <p>Markanızın hikayesini en iyi şekilde anlatacak profesyonel video çözümlerimiz hakkında bilgi almak için hemen iletişime geçin.</p>
+        <a href="@Url.Action("Index", "Contact")" class="cta-btn">Ücretsiz Fiyat Teklifi Alın</a>
+    </div>
+</div>

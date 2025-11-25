@@ -1,0 +1,896 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Sosyal Medya Danışmanlığı";
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 70px 0 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        line-height: 1.2;
+        color: rgb(240,119,2);
+    }
+
+    .hero-section p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb-custom a:hover {
+                color: rgb(240,119,2);
+                text-decoration: underline;
+            }
+
+        .breadcrumb-custom .active {
+            color: rgb(240,119,2);
+        }
+
+    /* Overview Section */
+    .overview-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            border-radius: 2px;
+        }
+
+    .overview-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* Services Section */
+    .services-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .service-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .service-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .service-box:hover .service-icon {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .service-icon {
+        width: 55px;
+        height: 55px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .service-box h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .service-box p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Consulting Areas Section */
+    .consulting-areas-section {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .consulting-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+        .consulting-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+    .consulting-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .consulting-content {
+        padding: 25px;
+    }
+
+        .consulting-content h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .consulting-content p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+    /* Process Section */
+    .process-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .process-step {
+        position: relative;
+        padding: 25px 25px 25px 85px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+        .process-step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+            .process-step:hover .process-number {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+    .process-number {
+        position: absolute;
+        top: 50%;
+        left: 25px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(240,119,2,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .process-step h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding: 18px;
+        background: white;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+        .benefit-item:hover {
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+            .benefit-item:hover .benefit-check {
+                transform: scale(1.1);
+            }
+
+    .benefit-check {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .benefit-item p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    /* Strategy Section */
+    .strategy-section {
+        padding: 60px 0;
+        background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+        color: white;
+    }
+
+        .strategy-section .section-title {
+            color: white;
+        }
+
+            .strategy-section .section-title::after {
+                background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            }
+
+    .strategy-item {
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+        padding: 25px 20px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+        text-align: center;
+    }
+
+        .strategy-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgb(240,119,2);
+            transform: translateY(-5px);
+        }
+
+            .strategy-item:hover .strategy-icon {
+                transform: scale(1.1);
+            }
+
+    .strategy-icon {
+        font-size: 2rem;
+        margin-bottom: 18px;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .strategy-item h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .strategy-item p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #2c2c2c;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    .cta-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 14px 40px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(240,119,2,0.3);
+        border: none;
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,119,2,0.4);
+            color: white;
+        }
+
+    /* Responsive Adjustments */
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .hero-section p {
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .process-step {
+        padding: 25px;
+        padding-left: 85px;
+    }
+
+    @@media (max-width: 992px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .overview-section, .services-section, .consulting-areas-section, .process-section, .benefits-section, .strategy-section, .cta-section {
+            padding: 50px 0;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .service-box {
+            padding: 25px 20px;
+        }
+
+        .consulting-image {
+            height: 160px;
+        }
+
+        .consulting-content {
+            padding: 20px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0 35px;
+        }
+
+        .overview-section, .services-section, .consulting-areas-section, .process-section, .benefits-section, .strategy-section {
+            padding: 40px 0;
+        }
+
+        .cta-section {
+            padding: 50px 0;
+        }
+
+        .process-step {
+            padding: 70px 20px 20px 20px;
+        }
+
+        .process-number {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-box h4 {
+            font-size: 1.1rem;
+        }
+
+        .service-box p {
+            font-size: 0.9rem;
+        }
+
+        .consulting-image {
+            height: 150px;
+        }
+
+        .consulting-content h4 {
+            font-size: 1.05rem;
+        }
+
+        .consulting-content p {
+            font-size: 0.9rem;
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+            .benefit-item p {
+                font-size: 0.9rem;
+            }
+
+        .strategy-icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .strategy-item {
+            padding: 20px 15px;
+        }
+
+            .strategy-item h5 {
+                font-size: 1rem;
+            }
+
+            .strategy-item p {
+                font-size: 0.85rem;
+            }
+
+        .cta-section h2 {
+            font-size: 1.6rem;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            padding: 0 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+        }
+
+        .section-title::after {
+            width: 45px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-section {
+            padding: 40px 0 30px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.85rem;
+        }
+
+        .overview-section, .services-section, .consulting-areas-section, .process-section, .benefits-section, .strategy-section {
+            padding: 35px 0;
+        }
+
+        .overview-text {
+            font-size: 0.95rem;
+        }
+
+        .service-box {
+            padding: 20px 15px;
+        }
+
+        .service-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .consulting-content {
+            padding: 18px;
+        }
+
+        .process-step {
+            padding: 65px 15px 15px 15px;
+            margin-bottom: 20px;
+        }
+
+            .process-step h5 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+        .cta-section {
+            padding: 40px 0;
+        }
+
+            .cta-section h2 {
+                font-size: 1.4rem;
+            }
+
+        .cta-btn {
+            padding: 11px 30px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Services")">Hizmetler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Sosyal Medya Danışmanlığı</li>
+            </ol>
+        </nav>
+        <div class="hero-content">
+            <h1>Sosyal Medya Danışmanlığı</h1>
+            <p>Markanızın dijital stratejisini derinlemesine analiz ediyor, sürdürülebilir büyüme ve başarı için kapsamlı yol haritası oluşturuyoruz. Deneyimli ekibimizle sosyal medyadaki varlığınızı güçlendirin.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Overview Section -->
+<div class="overview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Stratejik Sosyal Medya Danışmanlığı</h2>
+                <div class="overview-text">
+                    <p>Sosyal medyada başarılı olmak, sadece düzenli paylaşım yapmaktan çok daha fazlasıdır. Doğru strateji, hedef kitle analizi, rakip araştırması ve sürekli optimizasyon gerektirir. İşte tam bu noktada devreye giriyoruz.</p>
+                    <p class="mt-3">Markanızın mevcut durumunu analiz ediyor, hedeflerinizi belirliyoruz. Rakiplerinizi inceliyor, hedef kitlenizi tanımlıyor ve size özel bir sosyal medya stratejisi geliştiriyoruz. Amaç: Sürdürülebilir büyüme ve ölçülebilir sonuçlar.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+                     alt="Sosyal Medya Danışmanlığı" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Section -->
+<div class="services-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Danışmanlık Hizmetlerimiz</h2>
+            <p class="text-secondary mt-4">Kapsamlı stratejik destek ve yol haritası</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Rakip & Pazar Analizi</h4>
+                    <p>Rakiplerinizi ve sektörünüzü derinlemesine analiz ederek fırsatları ve tehditleri belirliyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h4>Marka Konumlandırma</h4>
+                    <p>Markanızı hedef kitlenizin zihninde doğru şekilde konumlandırmak için strateji geliştiriyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4>İçerik Stratejisi</h4>
+                    <p>Hedef kitlenize uygun içerik takvimi ve içerik stratejisi oluşturuyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Influencer İşbirlikleri</h4>
+                    <p>Markanıza uygun influencer'ları belirliyor ve işbirliği stratejileri geliştiriyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Kriz Yönetimi</h4>
+                    <p>Sosyal medya krizlerini önceden tahmin ediyor ve gerektiğinde hızlı müdahale planları sunuyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Performans Analizi</h4>
+                    <p>Sosyal medya metriklerinizi düzenli analiz ediyor ve iyileştirme önerileri sunuyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Consulting Areas Section -->
+<div class="consulting-areas-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Danışmanlık Alanlarımız</h2>
+            <p class="text-secondary mt-4">Sosyal medyanın her alanında uzman desteği</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="consulting-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                         alt="Strateji Geliştirme" class="consulting-image">
+                    <div class="consulting-content">
+                        <h4>Strateji Geliştirme</h4>
+                        <p>Markanız için özel olarak tasarlanmış, uzun vadeli sosyal medya stratejisi oluşturuyoruz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="consulting-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                         alt="Hedef Kitle Analizi" class="consulting-image">
+                    <div class="consulting-content">
+                        <h4>Hedef Kitle Analizi</h4>
+                        <p>Potansiyel müşterilerinizi demografik, psikografik ve davranışsal olarak analiz ediyoruz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="consulting-card">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80"
+                         alt="İçerik Planlaması" class="consulting-image">
+                    <div class="consulting-content">
+                        <h4>İçerik Planlaması</h4>
+                        <p>Aylık içerik takvimi, tema belirleme ve içerik türlerini stratejik olarak planlıyoruz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="consulting-card">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80"
+                         alt="Platform Seçimi" class="consulting-image">
+                    <div class="consulting-content">
+                        <h4>Platform Seçimi</h4>
+                        <p>İşletmeniz için en uygun sosyal medya platformlarını belirliyoruz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="consulting-card">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80"
+                         alt="Bütçe Planlaması" class="consulting-image">
+                    <div class="consulting-content">
+                        <h4>Bütçe Planlaması</h4>
+                        <p>Sosyal medya bütçenizi en verimli şekilde dağıtmak için planlar yapıyoruz.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Process Section -->
+<div class="process-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Danışmanlık Sürecimiz</h2>
+            <p class="text-secondary mt-4">Adım adım stratejik yaklaşım</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h5>Durum Analizi</h5>
+                    <p>Markanızın mevcut sosyal medya varlığını, performansını ve rakiplerinizi detaylı şekilde analiz ediyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h5>Hedef Belirleme</h5>
+                    <p>İşletmenizin genel hedeflerine uygun, ölçülebilir sosyal medya hedefleri belirliyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h5>Strateji Oluşturma</h5>
+                    <p>Hedeflerinize ulaşmak için kapsamlı bir sosyal medya stratejisi ve yol haritası geliştiriyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h5>Uygulama Planı</h5>
+                    <p>Stratejiyi hayata geçirmek için detaylı aksiyon planı, içerik takvimi ve kaynakları belirliyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">5</div>
+                    <h5>Takip & Destek</h5>
+                    <p>Stratejinin uygulanmasını takip ediyor, düzenli raporlar sunuyor ve danışmanlık desteği sağlıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">6</div>
+                    <h5>Optimizasyon</h5>
+                    <p>Sonuçları analiz ediyor, gerekli iyileştirmeleri yapıyor ve stratejinizi sürekli güncel tutuyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="benefits-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Neden Bizimle Çalışmalısınız?</h2>
+                <p class="text-secondary mt-4 mb-4">Sosyal medya danışmanlığında fark yaratan özellikler</p>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Deneyimli Ekip:</strong> Yıllarca sosyal medya yönetimi ve strateji geliştirme deneyimi.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Özelleştirilmiş Stratejiler:</strong> Her markanın farklı olduğunu biliyor, size özel çözümler üretiyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Ölçülebilir Sonuçlar:</strong> Her strateji ölçülebilir KPI'larla takip ediliyor.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Sürekli Güncel:</strong> Sosyal medya trendlerini yakından takip ediyor, stratejilerinizi güncel tutuyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Şeffaf İletişim:</strong> Düzenli raporlar ve toplantılarla süreci şeffaf yönetiyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Uzun Vadeli Ortak:</strong> Sadece danışman değil, büyüme yolculuğunuzda yanınızda olan ortağız.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                     alt="Stratejik Danışmanlık" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2>Projeniz İçin Görüşelim!</h2>
+        <p>Markanızın dijital potansiyelini keşfetmek ve başarıya giden yol haritasını çizmek için ücretsiz danışmanlık görüşmesi alın.</p>
+        <a href="@Url.Action("Index", "Contact")" class="cta-btn">Ücretsiz Fiyat Teklifi Alın</a>
+    </div>
+</div>

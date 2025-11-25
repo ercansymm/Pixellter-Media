@@ -1,0 +1,709 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Hizmetlerimiz";
+}
+
+<style>
+    .service-detail-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+        margin-bottom: 50px;
+        transition: all 0.4s ease;
+        border: 2px solid transparent;
+    }
+
+        .service-detail-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(240,119,2,0.15);
+            border-color: rgba(240,119,2,0.2);
+        }
+
+    .service-image {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .service-detail-card:hover .service-image {
+        transform: scale(1.05);
+    }
+
+    .service-image-wrapper {
+        overflow: hidden;
+        position: relative;
+    }
+
+        .service-image-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(240,119,2,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+    .service-detail-card:hover .service-image-wrapper::after {
+        opacity: 1;
+    }
+
+    .service-content {
+        padding: 35px;
+    }
+
+    .service-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, rgba(240,119,2,0.1), rgba(255,140,30,0.1));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        transition: all 0.3s ease;
+    }
+
+        .service-icon i {
+            font-size: 1.4rem;
+            color: rgb(240,119,2);
+            transition: all 0.3s ease;
+        }
+
+    .service-detail-card:hover .service-icon {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        transform: scale(1.1) rotate(5deg);
+    }
+
+        .service-detail-card:hover .service-icon i {
+            color: white;
+        }
+
+    .service-title {
+        color: #2c2c2c;
+        font-weight: 700;
+        font-size: 1.75rem;
+        margin-bottom: 15px;
+        transition: color 0.3s ease;
+    }
+
+    .service-detail-card:hover .service-title {
+        color: rgb(240,119,2);
+    }
+
+    .service-description {
+        color: #666;
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .feature-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 25px;
+    }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #555;
+            position: relative;
+            padding-left: 32px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+            .feature-list li:before {
+                content: "\f00c";
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                left: 0;
+                color: rgb(240,119,2);
+                font-size: 0.75rem;
+                width: 20px;
+                height: 20px;
+                background: rgba(240,119,2,0.1);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+
+            .feature-list li:hover {
+                color: rgb(240,119,2);
+                padding-left: 37px;
+            }
+
+                .feature-list li:hover:before {
+                    background: rgb(240,119,2);
+                    color: white;
+                    transform: scale(1.15);
+                }
+
+            .feature-list li:last-child {
+                border-bottom: none;
+            }
+
+    .benefits-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(135deg, rgba(240,119,2,0.1), rgba(255,140,30,0.1));
+        color: rgb(240,119,2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        font-weight: 600;
+        border: 2px solid rgba(240,119,2,0.2);
+        transition: all 0.3s ease;
+    }
+
+        .benefits-badge i {
+            font-size: 0.75rem;
+        }
+
+        .benefits-badge:hover {
+            background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+            color: white;
+            border-color: rgb(240,119,2);
+            transform: translateY(-2px);
+        }
+
+    .read-more-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 12px 35px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        font-size: 0.95rem;
+        box-shadow: 0 5px 15px rgba(240,119,2,0.2);
+    }
+
+        .read-more-btn i {
+            transition: transform 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .read-more-btn:hover {
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(240,119,2,0.3);
+        }
+
+            .read-more-btn:hover i {
+                transform: translateX(5px);
+            }
+
+    .page-header {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 80px 0 60px;
+        margin-bottom: 50px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(240,119,2,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,140,30,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .page-header .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .page-header h1 {
+        font-weight: 800;
+        margin-bottom: 18px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: -1px;
+        color: #2c2c2c;
+    }
+
+        .page-header h1 span {
+            color: rgb(240,119,2);
+            position: relative;
+        }
+
+    .page-header p {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.7;
+        font-weight: 400;
+    }
+
+    .page-header .accent-line {
+        width: 70px;
+        height: 3px;
+        background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+        margin: 20px auto;
+        border-radius: 2px;
+        box-shadow: 0 2px 10px rgba(240,119,2,0.3);
+    }
+
+    /* Responsive Adjustments */
+    @@media (max-width: 992px) {
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-image {
+            height: 280px;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+        }
+
+        .service-description {
+            font-size: 0.95rem;
+        }
+
+        .service-icon {
+            width: 45px;
+            height: 45px;
+        }
+
+            .service-icon i {
+                font-size: 1.3rem;
+            }
+    }
+
+    @@media (max-width: 768px) {
+        .service-detail-card {
+            margin-bottom: 30px;
+        }
+
+        .service-image {
+            height: 220px;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+        }
+
+        .service-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .service-icon {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 15px;
+        }
+
+            .service-icon i {
+                font-size: 1.2rem;
+            }
+
+        .feature-list li {
+            font-size: 0.9rem;
+            padding: 10px 0;
+            padding-left: 28px;
+        }
+
+            .feature-list li:before {
+                width: 18px;
+                height: 18px;
+                font-size: 0.7rem;
+            }
+
+        .benefits-badge {
+            font-size: 0.8rem;
+            padding: 7px 14px;
+        }
+
+            .benefits-badge i {
+                font-size: 0.7rem;
+            }
+
+        .read-more-btn {
+            padding: 10px 28px;
+            font-size: 0.9rem;
+        }
+
+        .page-header {
+            padding: 60px 0 40px;
+            margin-bottom: 40px;
+        }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+
+            .page-header p {
+                font-size: 0.95rem;
+                padding: 0 15px;
+            }
+
+            .page-header .accent-line {
+                width: 60px;
+                margin: 15px auto;
+            }
+    }
+
+    @@media (max-width: 576px) {
+        .service-content {
+            padding: 20px;
+        }
+
+        .service-image {
+            height: 200px;
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+        }
+
+        .service-description {
+            font-size: 0.85rem;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+            .service-icon i {
+                font-size: 1.1rem;
+            }
+
+        .feature-list li {
+            font-size: 0.85rem;
+            padding-left: 26px;
+        }
+
+        .benefits-badge {
+            font-size: 0.75rem;
+            padding: 6px 12px;
+        }
+
+        .read-more-btn {
+            padding: 9px 25px;
+            font-size: 0.85rem;
+        }
+
+        .page-header {
+            padding: 50px 0 35px;
+        }
+
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .page-header p {
+                font-size: 0.9rem;
+            }
+    }
+</style>
+
+<!-- Sayfa Başlığı -->
+<div class="page-header">
+    <div class="container">
+        <h1>Profesyonel <span>Dijital Hizmetlerimiz</span></h1>
+        <div class="accent-line"></div>
+        <p>Markanızı dijital dünyada zirveye taşıyacak kapsamlı çözümler sunuyoruz</p>
+    </div>
+</div>
+
+<div class="container py-5">
+
+    <!-- Hizmet 1: Sosyal Medya Yönetimi -->
+    <div class="service-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="service-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80"
+                         alt="Sosyal Medya Yönetimi" class="service-image">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h2 class="service-title">Sosyal Medya Yönetimi</h2>
+                    <p class="service-description">
+                        Markanızı dijital platformlarda güçlendirin. Instagram, Facebook, Twitter, LinkedIn ve diğer sosyal medya kanallarınızı profesyonelce yönetiyor, hedef kitlenizle anlamlı bağlar kurmanızı sağlıyoruz. İçerik stratejisinden topluluk yönetimine kadar tüm süreçleri optimize ediyoruz.
+                    </p>
+
+                    <div class="mb-4">
+                        <span class="benefits-badge"><i class="fas fa-bolt"></i> Hızlı Sonuç</span>
+                        <span class="benefits-badge"><i class="fas fa-chart-line"></i> Ölçülebilir</span>
+                        <span class="benefits-badge"><i class="fas fa-star"></i> Profesyonel</span>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Günlük içerik planlama ve paylaşımı</li>
+                        <li>Profesyonel Reels ve video içerik üretimi</li>
+                        <li>Hedef kitle analizi ve strateji geliştirme</li>
+                        <li>Etkileşim yönetimi ve topluluk oluşturma</li>
+                        <li>Detaylı aylık performans raporları</li>
+                    </ul>
+
+                    <a href="@Url.Action("Index", "SocialMedia")" class="read-more-btn">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmet 2: Video Çekim Hizmetleri -->
+    <div class="service-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5 order-lg-2">
+                <div class="service-image-wrapper">
+                    <img src="https://images.pexels.com/photos/2608517/pexels-photo-2608517.jpeg?auto=compress&cs=tinysrgb&w=800"
+                         alt="Video Çekim Hizmetleri" class="service-image">
+                </div>
+            </div>
+            <div class="col-lg-7 order-lg-1">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h2 class="service-title">Video Çekim Hizmetleri</h2>
+                    <p class="service-description">
+                        Profesyonel ekipman ve deneyimli ekibimizle markanızın hikayesini en etkileyici şekilde görselleştiriyoruz. 4K kalitede çekimler, sinematik görüntüler ve yaratıcı konseptlerle ürünlerinizi, hizmetlerinizi ve etkinliklerinizi unutulmaz videolara dönüştürüyoruz.
+                    </p>
+
+                    <div class="mb-4">
+                        <span class="benefits-badge"><i class="fas fa-tv"></i> 4K Kalite</span>
+                        <span class="benefits-badge"><i class="fas fa-clock"></i> Hızlı Teslimat</span>
+                        <span class="benefits-badge"><i class="fas fa-lightbulb"></i> Yaratıcı</span>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Kurumsal tanıtım filmleri ve video prodüksiyonu</li>
+                        <li>Ürün çekimleri ve katalog videoları</li>
+                        <li>Etkinlik, seminer ve organizasyon kayıtları</li>
+                        <li>Profesyonel drone çekimleri ve hava görüntüleri</li>
+                        <li>Sosyal medya için optimize edilmiş kısa videolar</li>
+                    </ul>
+
+                    <a href="@Url.Action("Index", "videoShooting")" class="read-more-btn">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmet 3: Reklam Yönetimi -->
+    <div class="service-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="service-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+                         alt="Reklam Yönetimi" class="service-image">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h2 class="service-title">Reklam Yönetimi</h2>
+                    <p class="service-description">
+                        Google Ads ve Meta Ads platformlarında ROI odaklı reklam kampanyalarıyla işletmenizi büyütüyoruz. Her kuruşun karşılığını ölçülebilir sonuçlarla gösteriyor, sürekli optimizasyon ile reklam bütçenizden maksimum verimi almanızı sağlıyoruz. Hedef kitle analizi ve A/B testleri ile kampanya başarınızı artırıyoruz.
+                    </p>
+
+                    <div class="mb-4">
+                        <span class="benefits-badge"><i class="fas fa-dollar-sign"></i> ROI Odaklı</span>
+                        <span class="benefits-badge"><i class="fas fa-chart-bar"></i> Ölçülebilir</span>
+                        <span class="benefits-badge"><i class="fas fa-sync"></i> Optimize</span>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Google Ads ve Meta Ads profesyonel yönetimi</li>
+                        <li>Hedef kitle segmentasyonu ve remarketing</li>
+                        <li>A/B test ve sürekli optimizasyon çalışmaları</li>
+                        <li>Bütçe planlaması ve maliyet kontrolü</li>
+                        <li>Haftalık ve aylık performans raporları</li>
+                    </ul>
+
+                    <a href="@Url.Action("Index", "AdvertisingManagement")" class="read-more-btn">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmet 4: Web Sitesi Kurulumu -->
+    <div class="service-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5 order-lg-2">
+                <div class="service-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80"
+                         alt="Web Sitesi Kurulumu" class="service-image">
+                </div>
+            </div>
+            <div class="col-lg-7 order-lg-1">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h2 class="service-title">Web Sitesi Kurulumu</h2>
+                    <p class="service-description">
+                        Modern, hızlı ve mobil uyumlu web siteleri ile dijital varlığınızı güçlendiriyoruz. Profesyonel tasarım ve kullanıcı dostu arayüzlerle markanızı internette öne çıkarıyoruz. SEO uyumlu yapı, hızlı yükleme süreleri ve güvenli altyapı ile müşterilerinize kusursuz deneyim sunuyoruz.
+                    </p>
+
+                    <div class="mb-4">
+                        <span class="benefits-badge"><i class="fas fa-mobile-alt"></i> Responsive</span>
+                        <span class="benefits-badge"><i class="fas fa-search"></i> SEO Uyumlu</span>
+                        <span class="benefits-badge"><i class="fas fa-rocket"></i> Hızlı</span>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Özel tasarım ve kullanıcı dostu arayüz</li>
+                        <li>Mobil uyumlu responsive tasarım</li>
+                        <li>SEO optimizasyonu ve Google entegrasyonu</li>
+                        <li>Güvenli hosting, SSL sertifikası ve bakım</li>
+                        <li>Admin paneli ve içerik yönetim sistemi</li>
+                    </ul>
+
+                    <a href="@Url.Action("Index", "WebSiteSetup")" class="read-more-btn">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmet 5: Video Edit & Kurgu -->
+    <div class="service-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="service-image-wrapper">
+                    <img src="https://images.pexels.com/photos/6894423/pexels-photo-6894423.jpeg?auto=compress&cs=tinysrgb&w=800"
+                         alt="Video Edit & Kurgu" class="service-image">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h2 class="service-title">Video Edit & Kurgu</h2>
+                    <p class="service-description">
+                        Profesyonel kurgu teknikleri ve yaratıcı efektlerle ham videolarınızı etkileyici içeriklere dönüştürüyoruz. Renk düzeltmeden ses tasarımına, motion graphics'ten alt yazı eklemeye kadar tüm post-prodüksiyon ihtiyaçlarınız için yanınızdayız. Her platform için optimize edilmiş, profesyonel sonuçlar üretiyoruz.
+                    </p>
+
+                    <div class="mb-4">
+                        <span class="benefits-badge"><i class="fas fa-palette"></i> Profesyonel</span>
+                        <span class="benefits-badge"><i class="fas fa-magic"></i> Yaratıcı</span>
+                        <span class="benefits-badge"><i class="fas fa-fire"></i> Etkileyici</span>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Renk düzeltme ve profesyonel color grading</li>
+                        <li>Motion graphics ve görsel efektler</li>
+                        <li>Ses düzenleme, müzik ve voiceover ekleme</li>
+                        <li>Alt yazı, grafik tasarım ve bilgi panoları</li>
+                        <li>Instagram, TikTok, YouTube formatlarına uyarlama</li>
+                    </ul>
+
+                    <a href="@Url.Action("Index", "VideoEdit")" class="read-more-btn">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hizmet 6: Sosyal Medya Danışmanlığı -->
+    <div class="service-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5 order-lg-2">
+                <div class="service-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80"
+                         alt="Sosyal Medya Danışmanlığı" class="service-image">
+                </div>
+            </div>
+            <div class="col-lg-7 order-lg-1">
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h2 class="service-title">Sosyal Medya Danışmanlığı</h2>
+                    <p class="service-description">
+                        Markanızın dijital stratejisini derinlemesine analiz ediyor, sürdürülebilir büyüme ve başarı için kapsamlı yol haritası oluşturuyoruz. Rakip analizi, hedef kitle belirleme, içerik stratejisi ve marka konumlandırma konularında uzman danışmanlık hizmeti sunuyoruz. Veriye dayalı kararlarla markanızı zirveye taşıyoruz.
+                    </p>
+
+                    <div class="mb-4">
+                        <span class="benefits-badge"><i class="fas fa-chess"></i> Stratejik</span>
+                        <span class="benefits-badge"><i class="fas fa-award"></i> Deneyimli</span>
+                        <span class="benefits-badge"><i class="fas fa-target"></i> Sonuç Odaklı</span>
+                    </div>
+
+                    <ul class="feature-list">
+                        <li>Kapsamlı rakip ve pazar analizi</li>
+                        <li>Marka konumlandırma ve farklılaşma stratejisi</li>
+                        <li>İçerik stratejisi ve yayın takvimi oluşturma</li>
+                        <li>Influencer işbirlikleri ve PR stratejileri</li>
+                        <li>Kriz yönetimi ve itibar koruma danışmanlığı</li>
+                    </ul>
+
+                    <a href="@Url.Action("Index", "ManagmentSocialMedi")" class="read-more-btn">
+                        Detaylı Bilgi <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

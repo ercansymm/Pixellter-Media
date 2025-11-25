@@ -1,0 +1,885 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Video Edit & Kurgu";
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 70px 0 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        line-height: 1.2;
+        color: rgb(240,119,2);
+    }
+
+    .hero-section p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb-custom a:hover {
+                color: rgb(240,119,2);
+                text-decoration: underline;
+            }
+
+        .breadcrumb-custom .active {
+            color: rgb(240,119,2);
+        }
+
+    /* Overview Section */
+    .overview-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            border-radius: 2px;
+        }
+
+    .overview-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* Services Section */
+    .services-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .service-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .service-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .service-box:hover .service-icon {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .service-icon {
+        width: 55px;
+        height: 55px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .service-box h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .service-box p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Video Types Section */
+    .video-types-section {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .video-type-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+        .video-type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+    .video-type-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .video-type-content {
+        padding: 25px;
+    }
+
+        .video-type-content h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .video-type-content p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+    /* Process Section */
+    .process-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .process-step {
+        position: relative;
+        padding: 25px 25px 25px 85px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+        .process-step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+            .process-step:hover .process-number {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+    .process-number {
+        position: absolute;
+        top: 50%;
+        left: 25px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(240,119,2,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .process-step h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Software Section */
+    .software-section {
+        padding: 60px 0;
+        background: #2c2c2c;
+        color: white;
+    }
+
+        .software-section .section-title {
+            color: white;
+        }
+
+            .software-section .section-title::after {
+                background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            }
+
+    .software-item {
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+        padding: 25px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+    }
+
+        .software-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgb(240,119,2);
+            transform: translateY(-5px);
+        }
+
+            .software-item:hover .software-icon {
+                transform: scale(1.1);
+            }
+
+    .software-icon {
+        font-size: 2.5rem;
+        margin-bottom: 18px;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .software-item h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .software-item p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding: 18px;
+        background: white;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+        .benefit-item:hover {
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+            .benefit-item:hover .benefit-check {
+                transform: scale(1.1);
+            }
+
+    .benefit-check {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .benefit-item p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #2c2c2c;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    .cta-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 14px 40px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(240,119,2,0.3);
+        border: none;
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,119,2,0.4);
+            color: white;
+        }
+    /* Responsive Adjustments */
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .hero-section p {
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .process-step {
+        padding: 25px;
+        padding-left: 85px;
+    }
+
+    @@media (max-width: 992px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .overview-section, .services-section, .video-types-section, .process-section, .software-section, .benefits-section, .cta-section {
+            padding: 50px 0;
+        }
+
+        .video-type-image {
+            height: 160px;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .software-icon {
+            font-size: 2.2rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0 35px;
+        }
+
+        .overview-section, .services-section, .video-types-section, .process-section, .software-section, .benefits-section {
+            padding: 40px 0;
+        }
+
+        .cta-section {
+            padding: 50px 0;
+        }
+
+        .process-step {
+            padding: 70px 20px 20px 20px;
+        }
+
+        .process-number {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .video-type-image {
+            height: 150px;
+        }
+
+        .video-type-content {
+            padding: 20px;
+        }
+
+            .video-type-content h4 {
+                font-size: 1.05rem;
+            }
+
+            .video-type-content p {
+                font-size: 0.9rem;
+            }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .service-box {
+            padding: 25px 20px;
+        }
+
+            .service-box h4 {
+                font-size: 1.1rem;
+            }
+
+            .service-box p {
+                font-size: 0.9rem;
+            }
+
+        .software-item {
+            padding: 20px 15px;
+        }
+
+        .software-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .software-item h5 {
+            font-size: 1.05rem;
+        }
+
+        .software-item p {
+            font-size: 0.85rem;
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+            .benefit-item p {
+                font-size: 0.9rem;
+            }
+
+        .cta-section h2 {
+            font-size: 1.6rem;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            padding: 0 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+        }
+
+        .section-title::after {
+            width: 45px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-section {
+            padding: 40px 0 30px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.85rem;
+        }
+
+        .overview-section, .services-section, .video-types-section, .process-section, .software-section, .benefits-section {
+            padding: 35px 0;
+        }
+
+        .overview-text {
+            font-size: 0.95rem;
+        }
+
+        .video-type-content {
+            padding: 18px;
+        }
+
+        .service-box {
+            padding: 20px 15px;
+        }
+
+        .service-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .software-item {
+            padding: 18px 12px;
+        }
+
+        .software-icon {
+            font-size: 1.8rem;
+        }
+
+        .process-step {
+            padding: 65px 15px 15px 15px;
+            margin-bottom: 20px;
+        }
+
+            .process-step h5 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+        .cta-section {
+            padding: 40px 0;
+        }
+
+            .cta-section h2 {
+                font-size: 1.4rem;
+            }
+
+        .cta-btn {
+            padding: 11px 30px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Services")">Hizmetler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Video Edit & Kurgu</li>
+            </ol>
+        </nav>
+        <div class="hero-content">
+            <h1>Video Edit & Kurgu</h1>
+            <p>Profesyonel kurgu teknikleri ve yaratıcı efektlerle ham videolarınızı etkileyici içeriklere dönüştürüyoruz. Renk düzeltmeden ses tasarımına kadar tüm kurgu ihtiyaçlarınız için yanınızdayız.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Overview Section -->
+<div class="overview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Profesyonel Video Kurgu Hizmeti</h2>
+                <div class="overview-text">
+                    <p>Ham video çekimleri, doğru kurgu ve post-prodüksiyon çalışmasıyla gerçek değerine ulaşır. Renk düzeltme, ses tasarımı, efektler ve yaratıcı kurgu teknikleriyle videolarınızı izleyicinin dikkatini çekecek profesyonel içeriklere dönüştürüyoruz.</p>
+                    <p class="mt-3">Sosyal medya içeriklerinden kurumsal videolara, reklam filmlerinden etkinlik çekimlerine kadar her türlü video kurgu ihtiyacınız için hizmet veriyoruz. Markanıza ve hedef kitlenize uygun, etkileyici sonuçlar üretiyoruz.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"
+                     alt="Video Edit & Kurgu" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Section -->
+<div class="services-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Kurgu Hizmetlerimiz</h2>
+            <p class="text-secondary mt-4">Videolarınız için kapsamlı post-prodüksiyon çözümleri</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4>Renk Düzeltme</h4>
+                    <p>Color grading ve renk düzeltme ile videolarınıza sinematik ve profesyonel görünüm kazandırıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h4>Motion Graphics</h4>
+                    <p>Hareketli grafikler, logo animasyonları ve görsel efektlerle videolarınızı zenginleştiriyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-volume-high"></i>
+                    </div>
+                    <h4>Ses Düzenleme</h4>
+                    <p>Ses temizleme, müzik ekleme, ses efektleri ve voiceover entegrasyonu yapıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-closed-captioning"></i>
+                    </div>
+                    <h4>Alt Yazı & Grafik</h4>
+                    <p>Profesyonel alt yazı ekleme, grafik tasarımlar ve bilgi panoları hazırlıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-screen-button"></i>
+                    </div>
+                    <h4>Format Uyarlama</h4>
+                    <p>Instagram, TikTok, YouTube gibi farklı platformlar için video formatlarına uyarlama yapıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-box">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Hızlı Kurgu</h4>
+                    <p>Dinamik geçişler, hızlı kesmeler ve modern kurgu teknikleriyle etkileyici videolar üretiyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video Types Section -->
+<div class="video-types-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Kurgu Yaptığımız Video Türleri</h2>
+            <p class="text-secondary mt-4">Her türlü video içeriği için profesyonel kurgu hizmeti</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80"
+                         alt="Sosyal Medya" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>Sosyal Medya İçerikleri</h4>
+                        <p>Instagram Reels, TikTok, YouTube Shorts ve Stories için optimize edilmiş, dikkat çekici kısa videolar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80"
+                         alt="YouTube" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>YouTube İçerikleri</h4>
+                        <p>Vlog, eğitim videoları, podcast ve uzun format içerikler için detaylı kurgu ve montaj.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="video-type-card">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+                         alt="Etkinlik" class="video-type-image">
+                    <div class="video-type-content">
+                        <h4>Etkinlik Videoları</h4>
+                        <p>Konferans, seminer, lansman ve özel etkinlik kayıtlarının özet ve highlight videoları.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Process Section -->
+<div class="process-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Kurgu Sürecimiz</h2>
+            <p class="text-secondary mt-4">Ham çekimden final videoya profesyonel yolculuk</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h5>Malzeme Teslimi & İnceleme</h5>
+                    <p>Ham video dosyalarınızı ve kurgu için gerekli materyalleri (logo, müzik, ses vb.) alıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h5>Briefing & Planlama</h5>
+                    <p>Video hedeflerinizi, stilinizi ve beklentilerinizi detaylı şekilde konuşuyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h5>Ham Kurgu</h5>
+                    <p>Videolarınızı kesiyoruz, sıralıyoruz ve temel montaj çalışmasını yapıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h5>Post-Prodüksiyon</h5>
+                    <p>Renk düzeltme, ses düzenleme, efektler ve grafik çalışmaları ekliyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">5</div>
+                    <h5>Önizleme & Revizyon</h5>
+                    <p>İlk versiyonu onayınıza sunuyoruz. Geri bildirimleriniz doğrultusunda revizyonlar yapıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">6</div>
+                    <h5>Final Teslimat</h5>
+                    <p>Onaylanan videoyu istenen formatlarda render edip teslim ediyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Benefits Section -->
+<div class="benefits-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Neden Bizi Tercih Etmelisiniz?</h2>
+                <p class="text-secondary mt-4 mb-4">Video kurgu hizmetimizde fark yaratan özellikler</p>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Profesyonel Ekip:</strong> Deneyimli video editörleri ve yaratıcı kurgu ekibi.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Yaratıcı Yaklaşım:</strong> Her projeye özgün ve etkileyici kurgu çözümleri.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Hızlı Teslimat:</strong> Projenizin aciliyetine göre hızlı ve kaliteli teslimat.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Revizyon Hakkı:</strong> Memnuniyetiniz için uygun sayıda revizyon imkanı.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Format Çeşitliliği:</strong> Tüm platformlar için uygun format seçenekleri.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Uygun Fiyat:</strong> Kaliteden ödün vermeden rekabetçi fiyatlar.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?auto=format&fit=crop&w=800&q=80"
+                     alt="Video Kurgu" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2>Projeniz İçin Görüşelim!</h2>
+        <p>Ham video çekimlerinizi etkileyici içeriklere dönüştürmek için hemen bizimle iletişime geçin. Projeniz hakkında konuşalım.</p>
+        <a href="@Url.Action("Index", "Contact")" class="cta-btn">Ücretsiz Fiyat Teklifi Alın</a>
+    </div>
+</div>
