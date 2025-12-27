@@ -1,0 +1,744 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Sosyal Medya Yönetimi";
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 70px 0 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        line-height: 1.2;
+        color: rgb(240,119,2);
+    }
+
+    .hero-section p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb-custom a:hover {
+                color: rgb(240,119,2);
+                text-decoration: underline;
+            }
+
+        .breadcrumb-custom .active {
+            color: rgb(240,119,2);
+        }
+
+    /* Overview Section */
+    .overview-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            border-radius: 2px;
+        }
+
+    .overview-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* Features Section */
+    .features-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .feature-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .feature-box:hover .feature-icon {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .feature-box h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .feature-box p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Process Section */
+    .process-section {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .process-step {
+        position: relative;
+        padding: 25px 25px 25px 85px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+        .process-step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+            .process-step:hover .process-number {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+    .process-number {
+        position: absolute;
+        top: 50%;
+        left: 25px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(240,119,2,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .process-step h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding: 18px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .benefit-item:hover {
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+            .benefit-item:hover .benefit-check {
+                transform: scale(1.1);
+            }
+
+    .benefit-check {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .benefit-item p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    .cta-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #2c2c2c;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    .cta-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 14px 40px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(240,119,2,0.3);
+        border: none;
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,119,2,0.4);
+            color: white;
+        }
+    /* Stats Section */
+    .stats-section {
+        padding: 50px 0;
+        background: #2c2c2c;
+        color: white;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 18px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: rgb(240,119,2);
+        margin-bottom: 8px;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    /* Responsive Adjustments */
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .hero-section p {
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .process-step {
+        padding: 25px;
+        padding-left: 85px;
+    }
+
+    @@media (max-width: 992px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .overview-section, .features-section, .process-section, .benefits-section {
+            padding: 50px 0;
+        }
+
+        .stats-section {
+            padding: 45px 0;
+        }
+
+        .cta-section {
+            padding: 50px 0;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0 35px;
+        }
+
+        .overview-section, .features-section, .process-section, .benefits-section {
+            padding: 40px 0;
+        }
+
+        .stats-section {
+            padding: 40px 0;
+        }
+
+        .cta-section {
+            padding: 45px 0;
+        }
+
+        .process-step {
+            padding: 70px 20px 20px 20px;
+        }
+
+        .process-number {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+            padding: 25px 20px;
+        }
+
+            .feature-box h4 {
+                font-size: 1.1rem;
+            }
+
+            .feature-box p {
+                font-size: 0.9rem;
+            }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+            .benefit-item p {
+                font-size: 0.9rem;
+            }
+
+        .stat-number {
+            font-size: 1.8rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            padding: 15px;
+        }
+
+        .cta-section h2 {
+            font-size: 1.6rem;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            padding: 0 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+        }
+
+        .section-title::after {
+            width: 45px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-section {
+            padding: 40px 0 30px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.85rem;
+        }
+
+        .overview-section, .features-section, .process-section, .benefits-section {
+            padding: 35px 0;
+        }
+
+        .stats-section {
+            padding: 35px 0;
+        }
+
+        .overview-text {
+            font-size: 0.95rem;
+        }
+
+        .feature-box {
+            padding: 20px 15px;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .process-step {
+            padding: 65px 15px 15px 15px;
+            margin-bottom: 20px;
+        }
+
+            .process-step h5 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+        .stat-number {
+            font-size: 1.6rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+        }
+
+        .cta-section {
+            padding: 40px 0;
+        }
+
+            .cta-section h2 {
+                font-size: 1.4rem;
+            }
+
+        .cta-btn {
+            padding: 11px 30px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Services")">Hizmetler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Sosyal Medya Yönetimi</li>
+            </ol>
+        </nav>
+        <div class="hero-content">
+            <h1>Sosyal Medya Yönetimi</h1>
+            <p>Markanızı dijital platformlarda güçlendirin. Profesyonel içerik üretimi, strateji geliştirme ve topluluk yönetimi ile sosyal medya varlığınızı maksimize edin.</p>
+        </div>
+    </div>
+</div>
+
+
+<!-- Overview Section -->
+<div class="overview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Sosyal Medya Yönetimi Nedir?</h2>
+                <div class="overview-text">
+                    <p>Sosyal medya yönetimi, markanızın Instagram, Facebook, Twitter, LinkedIn ve diğer dijital platformlardaki varlığını profesyonelce yönetme sürecidir. İçerik stratejisi oluşturma, düzenli paylaşımlar yapma, toplulukla etkileşim kurma ve performans analizi gibi kapsamlı hizmetler sunarız.</p>
+                    <p class="mt-3">Günümüzde sosyal medya, markaların hedef kitleleriyle doğrudan iletişim kurabildiği en etkili kanaldır. Doğru strateji ve profesyonel yönetimle, markanızın bilinirliğini artırır, müşteri sadakati oluşturur ve satışlarınızı yükseltirsiniz.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80"
+                     alt="Sosyal Medya Yönetimi" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Neler Sunuyoruz?</h2>
+            <p class="text-secondary mt-4">Sosyal medya başarınız için ihtiyacınız olan her şey</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h4>İçerik Üretimi</h4>
+                    <p>Profesyonel fotoğraf, video, grafik tasarım ve metin içerikleri ile markanızı öne çıkarıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h4>Strateji & Planlama</h4>
+                    <p>Hedef kitlenize uygun içerik stratejisi oluşturuyor, düzenli paylaşım takvimi hazırlıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h4>Reklam Yönetimi</h4>
+                    <p>Hedef kitlenize ulaşmak için profesyonel sosyal medya reklam kampanyaları yürütüyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h4>Reels & Video</h4>
+                    <p>Viral potansiyeli yüksek Reels, TikTok ve kısa video içerikleri üretiyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h4>Ürün Çekimleri</h4>
+                    <p>Ürünlerinizi en iyi şekilde sergileyen profesyonel fotoğraf ve video çekimleri yapıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Analiz & Raporlama</h4>
+                    <p>Aylık detaylı performans raporları ile büyümenizi şeffaf şekilde takip ediyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Section -->
+<div class="process-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Çalışma Sürecimiz</h2>
+            <p class="text-secondary mt-4">Adım adım başarıya giden yol</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h5>Keşif & Analiz</h5>
+                    <p>Markanızı, hedef kitlenizi ve rakiplerinizi derinlemesine analiz ediyor, mevcut sosyal medya performansınızı değerlendiriyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h5>Strateji Geliştirme</h5>
+                    <p>Hedeflerinize uygun içerik stratejisi, yayın takvimi ve büyüme planı oluşturuyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h5>İçerik Üretimi</h5>
+                    <p>Profesyonel görseller, videolar ve metinler hazırlıyor, onayınıza sunuyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h5>Yayınlama & Yönetim</h5>
+                    <p>İçerikleri planlandığı şekilde yayınlıyor, etkileşimleri yönetiyor ve topluluğunuzu büyütüyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">5</div>
+                    <h5>Analiz & Optimizasyon</h5>
+                    <p>Performansı sürekli takip ediyor, aylık raporlar sunuyor ve stratejimizi optimize ediyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Benefits Section -->
+<div class="benefits-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Neden Bizi Seçmelisiniz?</h2>
+                <p class="text-secondary mt-4 mb-4">Sosyal medya yönetiminde fark yaratan avantajlarımız</p>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Deneyimli Ekip:</strong> 5+ yıllık sosyal medya deneyimi ile yüzlerce başarılı projeye imza attık.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Yaratıcı İçerikler:</strong> Sektörünüze özel, trend yakalayan ve viral potansiyeli yüksek içerikler üretiyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Hızlı Teslimat:</strong> İçerik üretiminden yayınlamaya kadar tüm süreçleri hızlı ve verimli yönetiyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Şeffaf Raporlama:</strong> Aylık detaylı raporlarla tüm metrikleri şeffaf bir şekilde paylaşıyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>7/24 Destek:</strong> Sosyal medya hiç durmaz, biz de! Her an ulaşabileceğiniz destek hattımız hazır.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Ölçülebilir Sonuçlar:</strong> Her kampanyanın ROI'sini ölçüyor, sürekli iyileştirmeler yapıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1560472355-536de3962603?auto=format&fit=crop&w=800&q=80"
+                     alt="Sosyal Medya Başarısı" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2>Projeniz İçin Görüşelim!</h2>
+        <p>Hemen bizimle iletişime geçin, markanız için özel sosyal medya stratejinizi birlikte oluşturalım.</p>
+        <a href="@Url.Action("Index", "Contact")" class="cta-btn">Ücretsiz Fiyat Teklifi Alın</a>
+    </div>
+</div>

@@ -1,0 +1,1022 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Web Sitesi Kurulumu";
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 70px 0 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        line-height: 1.2;
+        color: rgb(240,119,2);
+    }
+
+    .hero-section p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb-custom a:hover {
+                color: rgb(240,119,2);
+                text-decoration: underline;
+            }
+
+        .breadcrumb-custom .active {
+            color: rgb(240,119,2);
+        }
+
+    /* Overview Section */
+    .overview-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            border-radius: 2px;
+        }
+
+    .overview-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* Website Types Section */
+    .website-types-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .website-type-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+        .website-type-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+    .website-type-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .website-type-content {
+        padding: 25px;
+    }
+
+        .website-type-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .website-type-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+    .website-type-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .website-type-features li {
+            padding: 7px 0;
+            color: #555;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+            .website-type-features li i {
+                color: rgb(240,119,2);
+                font-size: 0.75rem;
+                margin-right: 10px;
+                width: 14px;
+            }
+
+    /* Features Section */
+    .features-section {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .feature-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .feature-box:hover .feature-icon {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .feature-box h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .feature-box p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Tech Stack Section */
+    .tech-stack-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .tech-item {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 25px 18px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+    }
+
+        .tech-item:hover {
+            background: white;
+            border-color: rgb(240,119,2);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+
+            .tech-item:hover .tech-icon {
+                color: rgb(240,119,2);
+                transform: scale(1.1);
+            }
+
+    .tech-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        color: #666;
+        transition: all 0.3s ease;
+    }
+
+    .tech-item h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 8px;
+    }
+
+    .tech-item p {
+        font-size: 0.85rem;
+        color: #666;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* Process Section */
+    .process-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .process-step {
+        position: relative;
+        padding: 25px 25px 25px 85px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+        .process-step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+            .process-step:hover .process-number {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+    .process-number {
+        position: absolute;
+        top: 50%;
+        left: 25px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(240,119,2,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .process-step h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding: 18px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .benefit-item:hover {
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+            .benefit-item:hover .benefit-check {
+                transform: scale(1.1);
+            }
+
+    .benefit-check {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .benefit-item p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    /* Included Services Section */
+    .included-section {
+        padding: 60px 0;
+        background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+        color: white;
+    }
+
+        .included-section .section-title {
+            color: white;
+        }
+
+            .included-section .section-title::after {
+                background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            }
+
+    .included-item {
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+        padding: 25px 20px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+        text-align: center;
+    }
+
+        .included-item:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgb(240,119,2);
+            transform: translateY(-5px);
+        }
+
+            .included-item:hover .included-icon {
+                transform: scale(1.1);
+            }
+
+    .included-icon {
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .included-item h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .included-item p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #2c2c2c;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    .cta-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 14px 40px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(240,119,2,0.3);
+        border: none;
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,119,2,0.4);
+            color: white;
+        }
+    /* Responsive Adjustments */
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .hero-section p {
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .process-step {
+        padding: 25px;
+        padding-left: 85px;
+    }
+
+    @@media (max-width: 992px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .overview-section, .website-types-section, .features-section, .tech-stack-section, .process-section, .benefits-section, .included-section, .cta-section {
+            padding: 50px 0;
+        }
+
+        .website-type-image {
+            height: 180px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .tech-icon {
+            font-size: 2.2rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0 35px;
+        }
+
+        .overview-section, .website-types-section, .features-section, .tech-stack-section, .process-section, .benefits-section, .included-section {
+            padding: 40px 0;
+        }
+
+        .cta-section {
+            padding: 50px 0;
+        }
+
+        .process-step {
+            padding: 70px 20px 20px 20px;
+        }
+
+        .process-number {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .website-type-image {
+            height: 160px;
+        }
+
+        .website-type-content {
+            padding: 20px;
+        }
+
+            .website-type-content h4 {
+                font-size: 1.1rem;
+            }
+
+            .website-type-content p {
+                font-size: 0.9rem;
+            }
+
+        .website-type-features li {
+            font-size: 0.85rem;
+            padding: 6px 0;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+            padding: 25px 20px;
+        }
+
+            .feature-box h4 {
+                font-size: 1.1rem;
+            }
+
+            .feature-box p {
+                font-size: 0.9rem;
+            }
+
+        .tech-item {
+            padding: 20px 15px;
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-item h5 {
+            font-size: 1rem;
+        }
+
+        .tech-item p {
+            font-size: 0.8rem;
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+            .benefit-item p {
+                font-size: 0.9rem;
+            }
+
+        .included-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .included-item {
+            padding: 20px 15px;
+        }
+
+            .included-item h5 {
+                font-size: 1rem;
+            }
+
+            .included-item p {
+                font-size: 0.85rem;
+            }
+
+        .cta-section h2 {
+            font-size: 1.6rem;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            padding: 0 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+        }
+
+        .section-title::after {
+            width: 45px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-section {
+            padding: 40px 0 30px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.85rem;
+        }
+
+        .overview-section, .website-types-section, .features-section, .tech-stack-section, .process-section, .benefits-section, .included-section {
+            padding: 35px 0;
+        }
+
+        .overview-text {
+            font-size: 0.95rem;
+        }
+
+        .website-type-content {
+            padding: 18px;
+        }
+
+        .feature-box {
+            padding: 20px 15px;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .tech-item {
+            padding: 18px 12px;
+        }
+
+        .tech-icon {
+            font-size: 1.8rem;
+        }
+
+        .process-step {
+            padding: 65px 15px 15px 15px;
+            margin-bottom: 20px;
+        }
+
+            .process-step h5 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+        .cta-section {
+            padding: 40px 0;
+        }
+
+            .cta-section h2 {
+                font-size: 1.4rem;
+            }
+
+        .cta-btn {
+            padding: 11px 30px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Services")">Hizmetler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Web Sitesi Kurulumu</li>
+            </ol>
+        </nav>
+        <div class="hero-content">
+            <h1>Web Sitesi Kurulumu</h1>
+            <p>Modern, hızlı ve mobil uyumlu web siteleri ile dijital varlığınızı güçlendirin. Profesyonel tasarım ve kullanıcı dostu arayüzlerle markanızı internette öne çıkarın.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Overview Section -->
+<div class="overview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Profesyonel Web Sitesi Çözümleri</h2>
+                <div class="overview-text">
+                    <p>Günümüzde bir web sitesi, işletmenizin dijital vitrinidir. İlk izlenim çok önemlidir ve potansiyel müşterileriniz sizi ilk olarak web sitenizden tanır. Modern, hızlı ve kullanıcı dostu bir web sitesi, güvenilirliğinizi artırır ve markanızı güçlendirir.</p>
+                    <p class="mt-3">Sektöre özel tasarımlar, SEO uyumlu yapı, mobil uyumluluk ve hızlı yükleme süreleri ile web sitenizi en iyi şekilde hayata geçiriyoruz. Kurumsal, blog veya portfolyo sitesi ihtiyacınıza profesyonel çözümler sunuyoruz.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80"
+                     alt="Web Sitesi Kurulumu" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Website Types Section -->
+<div class="website-types-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Web Sitesi Türlerimiz</h2>
+            <p class="text-secondary mt-4">İhtiyacınıza özel profesyonel web çözümleri</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="website-type-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                         alt="Kurumsal Web Sitesi" class="website-type-image">
+                    <div class="website-type-content">
+                        <h4>Kurumsal Web Siteleri</h4>
+                        <p>Şirketinizi profesyonelce tanıtan, güven veren kurumsal web siteleri.</p>
+                        <ul class="website-type-features">
+                            <li><i class="fas fa-chevron-right"></i> Kurumsal kimliğe uygun tasarım</li>
+                            <li><i class="fas fa-chevron-right"></i> Hakkımızda, Hizmetler, İletişim sayfaları</li>
+                            <li><i class="fas fa-chevron-right"></i> Referanslar ve portfolyo gösterimi</li>
+                            <li><i class="fas fa-chevron-right"></i> İletişim formları</li>
+                            <li><i class="fas fa-chevron-right"></i> Çoklu dil desteği (opsiyonel)</li>
+                            <li><i class="fas fa-chevron-right"></i> Admin paneli</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="website-type-card">
+                    <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80"
+                         alt="Blog Web Sitesi" class="website-type-image">
+                    <div class="website-type-content">
+                        <h4>Blog / Haber Siteleri</h4>
+                        <p>İçerik paylaşımı için optimize edilmiş, kullanıcı dostu blog platformları.</p>
+                        <ul class="website-type-features">
+                            <li><i class="fas fa-chevron-right"></i> Modern blog tasarımı</li>
+                            <li><i class="fas fa-chevron-right"></i> Kolay içerik yönetimi</li>
+                            <li><i class="fas fa-chevron-right"></i> Kategori ve etiket sistemi</li>
+                            <li><i class="fas fa-chevron-right"></i> Yorum sistemi</li>
+                            <li><i class="fas fa-chevron-right"></i> Sosyal medya entegrasyonu</li>
+                            <li><i class="fas fa-chevron-right"></i> SEO optimize yapı</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="website-type-card">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80"
+                         alt="Portfolyo Web Sitesi" class="website-type-image">
+                    <div class="website-type-content">
+                        <h4>Portfolyo Siteleri</h4>
+                        <p>Çalışmalarınızı etkileyici şekilde sergileyen portfolyo web siteleri.</p>
+                        <ul class="website-type-features">
+                            <li><i class="fas fa-chevron-right"></i> Görsel odaklı şık tasarım</li>
+                            <li><i class="fas fa-chevron-right"></i> Proje galerisi</li>
+                            <li><i class="fas fa-chevron-right"></i> Lightbox görüntüleme</li>
+                            <li><i class="fas fa-chevron-right"></i> Kategori filtreleme</li>
+                            <li><i class="fas fa-chevron-right"></i> Kişisel bilgiler ve CV</li>
+                            <li><i class="fas fa-chevron-right"></i> İletişim formu</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Temel Özelliklerimiz</h2>
+            <p class="text-secondary mt-4">Her web sitesinde standart olarak sunduğumuz özellikler</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4>Mobil Uyumlu</h4>
+                    <p>Tüm cihazlarda mükemmel görünen responsive tasarım.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Hızlı Yükleme</h4>
+                    <p>Optimize edilmiş kod yapısı ile hızlı sayfa yükleme süreleri.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>SEO Uyumlu</h4>
+                    <p>Arama motorlarında üst sıralarda yer almak için SEO optimizasyonu.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>SSL Sertifikası</h4>
+                    <p>Güvenli HTTPS bağlantısı ile ziyaretçi güvenliği.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h4>Özel Tasarım</h4>
+                    <p>Sektörünüze ve markanıza özel profesyonel tasarımlar.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4>İletişim Formları</h4>
+                    <p>Müşterilerinizle kolayca iletişim kurmanız için formlar.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Analytics Entegrasyonu</h4>
+                    <p>Google Analytics ile ziyaretçi analizi ve raporlama.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>Teknik Destek</h4>
+                    <p>7/24 teknik destek ve bakım hizmeti.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Section -->
+<div class="process-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Çalışma Sürecimiz</h2>
+            <p class="text-secondary mt-4">Adım adım profesyonel web sitesi geliştirme</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h5>İhtiyaç Analizi & Planlama</h5>
+                    <p>Projenizi dinliyor, hedeflerinizi belirliyoruz. Site yapısı ve özellikleri hakkında detaylı planlama yapıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h5>Tasarım & Onay</h5>
+                    <p>Markanıza özel tasarım çalışması yapıyor ve onayınıza sunuyoruz. Geri bildirimlerinizle tasarımı şekillendiriyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h5>Geliştirme</h5>
+                    <p>Onaylanan tasarımı kodlayarak hayata geçiriyoruz. Tüm özellikler ve fonksiyonları entegre ediyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h5>İçerik Ekleme</h5>
+                    <p>Sağladığınız içerikleri (metinler, görseller, videolar) web sitesine ekliyoruz ve düzenliyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">5</div>
+                    <h5>Test & Optimizasyon</h5>
+                    <p>Tüm cihazlarda test ediyoruz. Hız optimizasyonu, SEO ayarları ve güvenlik kontrollerini yapıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">6</div>
+                    <h5>Yayına Alma & Eğitim</h5>
+                    <p>Web sitesini yayına alıyoruz. Admin panelini nasıl kullanacağınız konusunda size eğitim veriyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Benefits Section -->
+<div class="benefits-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Neden Bizi Tercih Etmelisiniz?</h2>
+                <p class="text-secondary mt-4 mb-4">Web sitesi kurulumunda fark yaratan özelliklerimiz</p>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Profesyonel Tasarım:</strong> Sektöre özel, modern ve kullanıcı dostu arayüz tasarımları.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Hızlı Teslimat:</strong> Projenizin ihtiyaçlarına göre hızlı ve kaliteli teslim.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>SEO Uyumlu:</strong> Arama motorlarında üst sıralarda çıkmanız için optimizasyon.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Mobil Öncelikli:</strong> Tüm cihazlarda kusursuz görüntülenen responsive tasarım.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Destek & Bakım:</strong> Yayına aldıktan sonra da teknik destek sağlıyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Uygun Fiyat:</strong> Kaliteden ödün vermeden rekabetçi fiyatlarla hizmet veriyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                     alt="Web Geliştirme" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2>Projeniz İçin Görüşelim!</h2>
+        <p>Profesyonel web sitesi için hemen bizimle iletişime geçin. Projeniz hakkında konuşalım ve size özel teklif hazırlayalım.</p>
+        <a href="@Url.Action("Index", "Contact")" class="cta-btn">Ücretsiz Fiyat Teklifi Alın</a>
+    </div>
+</div>
+

@@ -1,0 +1,618 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - Pixellter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: rgb(240, 119, 2);
+            --primary-dark: rgb(220, 100, 0);
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Page Header - İlk tasarımdan uyarlandı */
+        .page-header.about-hero {
+            background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 100px 20px 80px;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+            .page-header.about-hero::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                right: -10%;
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(240,119,2,0.08) 0%, transparent 70%);
+                border-radius: 50%;
+                animation: float 6s ease-in-out infinite;
+            }
+
+            .page-header.about-hero::after {
+                content: "";
+                position: absolute;
+                bottom: -30%;
+                left: -5%;
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(255,140,30,0.06) 0%, transparent 70%);
+                border-radius: 50%;
+                animation: float 8s ease-in-out infinite reverse;
+            }
+
+        @@keyframes float {
+            0%, 100%
+
+        {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        }
+
+        .page-header.about-hero .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header.about-hero h1 {
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            letter-spacing: -1px;
+            color: #2c2c2c;
+        }
+
+            .page-header.about-hero h1 span {
+                color: rgb(240,119,2);
+                position: relative;
+            }
+
+        .page-header.about-hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: #666;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .page-header.about-hero .accent-line {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            margin: 25px auto;
+            border-radius: 2px;
+            box-shadow: 0 2px 10px rgba(240,119,2,0.3);
+        }
+
+        .about-content {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+
+        .about-section {
+            margin-bottom: 70px;
+        }
+
+            .about-section h2 {
+                font-size: 2.2rem;
+                font-weight: 700;
+                color: var(--text-dark);
+                margin-bottom: 30px;
+                position: relative;
+                padding-bottom: 15px;
+            }
+
+                .about-section h2 span {
+                    color: var(--primary-color);
+                }
+
+                .about-section h2::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 70px;
+                    height: 4px;
+                    background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+                    border-radius: 2px;
+                    box-shadow: 0 2px 10px rgba(240,119,2,0.3);
+                }
+
+            .about-section p {
+                font-size: 1.1rem;
+                color: #2c3e50;
+                margin-bottom: 20px;
+            }
+
+        /* Value Cards - Geliştirilmiş */
+        .value-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px 30px;
+            height: 100%;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+            .value-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 40px rgba(240, 119, 2, 0.15);
+                border-color: rgba(240, 119, 2, 0.2);
+            }
+
+        .value-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, rgba(240,119,2,0.1), rgba(255,140,30,0.1));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+            .value-icon i {
+                font-size: 1.6rem;
+                color: rgb(240,119,2);
+                transition: all 0.3s ease;
+            }
+
+        .value-card:hover .value-icon {
+            background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+            transform: scale(1.1) rotate(5deg);
+        }
+
+            .value-card:hover .value-icon i {
+                color: white;
+            }
+
+        .value-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+
+        .value-card:hover h3 {
+            color: rgb(240,119,2);
+        }
+
+        .value-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 70px 0;
+            color: white;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .stats-section::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                right: -10%;
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+                border-radius: 50%;
+            }
+
+            .stats-section::after {
+                content: "";
+                position: absolute;
+                bottom: -50%;
+                left: -10%;
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+                border-radius: 50%;
+            }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+            .stat-item:hover {
+                transform: translateY(-5px);
+            }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .vision-mission {
+            background: linear-gradient(135deg, rgba(240, 119, 2, 0.05), rgba(240, 119, 2, 0.02));
+            padding: 70px 0;
+        }
+
+        /* VM Cards - Geliştirilmiş */
+        .vm-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+            .vm-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 40px rgba(240, 119, 2, 0.15);
+                border-color: rgba(240, 119, 2, 0.2);
+            }
+
+            .vm-card h3 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: var(--primary-color);
+                margin-bottom: 25px;
+                transition: color 0.3s ease;
+            }
+
+            .vm-card:hover h3 {
+                color: var(--primary-dark);
+            }
+
+            .vm-card p {
+                font-size: 1.05rem;
+                color: var(--text-light);
+                line-height: 1.8;
+            }
+
+        /* Responsive Design */
+       @@media (max-width: 992px) {
+            .page-header.about-hero
+
+        {
+            padding: 80px 20px 60px;
+        }
+
+        .about-content {
+            padding: 60px 0;
+        }
+
+        .about-section {
+            margin-bottom: 50px;
+        }
+
+        .value-card {
+            margin-bottom: 20px;
+        }
+
+        .vm-card {
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stats-section {
+            padding: 50px 0;
+            margin: 60px 0;
+        }
+
+        .vision-mission {
+            padding: 50px 0;
+        }
+
+        }
+
+       @@media (max-width: 768px) {
+            .page-header.about-hero
+
+        {
+            padding: 60px 20px 50px;
+            margin-bottom: 40px;
+        }
+
+        .about-content {
+            padding: 50px 0;
+        }
+
+            .about-content .container {
+                padding: 0 20px;
+            }
+
+        .about-section {
+            margin-bottom: 40px;
+        }
+
+            .about-section h2 {
+                font-size: 1.7rem;
+                margin-bottom: 20px;
+            }
+
+            .about-section p {
+                font-size: 1rem;
+                text-align: left;
+            }
+
+        .stat-number {
+            font-size: 2.2rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+        }
+
+        .stat-item {
+            padding: 15px;
+        }
+
+        .value-card {
+            padding: 25px 20px;
+        }
+
+        .value-icon {
+            width: 55px;
+            height: 55px;
+        }
+
+            .value-icon i {
+                font-size: 1.4rem;
+            }
+
+        .value-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .value-card p {
+            text-align: left;
+        }
+
+        .vm-card {
+            padding: 25px 20px;
+        }
+
+            .vm-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .vm-card p {
+                font-size: 0.95rem;
+                text-align: left;
+            }
+
+        .stats-section {
+            padding: 40px 0;
+            margin: 50px 0;
+        }
+
+        .vision-mission {
+            padding: 40px 0;
+        }
+
+        }
+
+       @@media (max-width: 576px) {
+            .page-header.about-hero h1
+
+        {
+            font-size: 1.75rem;
+        }
+
+        .page-header.about-hero p {
+            font-size: 0.95rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+        }
+
+        .about-section h2 {
+            font-size: 1.5rem;
+        }
+
+            .about-section h2::after {
+                width: 50px;
+            }
+
+        .value-card h3 {
+            font-size: 1.1rem;
+        }
+
+        .vm-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="page-header about-hero">
+        <div class="container">
+            <h1><span>Hakkımızda</span></h1>
+            <div class="accent-line"></div>
+            <p>Markaların dijital dünyada başarılı olması için çalışıyoruz. Her projeye özel stratejiler geliştiriyor, yaratıcı içeriklerle markaları hedef kitlesiyle buluşturuyoruz.</p>
+        </div>
+    </section>
+    </section>
+
+    <!-- Main Content -->
+    <section class="about-content">
+        <div class="container">
+
+            <!-- Kim Olduğumuz -->
+            <div class="about-section">
+                <div class="row align-items-center">
+                    <div class="col-lg-12">
+                        <h2><span>Pixellter</span> Kimdir?</h2>
+                        <p>
+                            Dijital pazarlama alanında faaliyet gösteren Pixellter, markaların sosyal medyadaki görünürlüğünü artırmak ve
+                            dijital dünyada güçlü bir varlık oluşturmak için 2019 yılından bu yana hizmet veriyor. Sosyal medya yönetimi,
+                            içerik üretimi, reklam kampanyaları ve web tasarımı konularında deneyimli ekibimizle her ölçekteki markaya
+                            özel çözümler sunuyoruz.
+                        </p>
+                        <p>
+                            Sektördeki değişimleri yakından takip ediyor, trendleri analiz ediyor ve her projeye yenilikçi bir bakış
+                            açısıyla yaklaşıyoruz. Markanızın hedef kitlesine en etkili şekilde ulaşması için veriye dayalı stratejiler
+                            geliştiriyor, yaratıcı içeriklerle fark yaratmanızı sağlıyoruz.
+                        </p>
+                        <p>
+                            Video çekimlerinden sosyal medya yönetimine, reklam kampanyalarından web sitesi tasarımına kadar geniş bir
+                            hizmet yelpazesiyle markanızın dijital yolculuğunda yanınızdayız.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Değerlerimiz -->
+            <div class="about-section">
+                <h2>Çalışma <span>Değerlerimiz</span></h2>
+                <div class="row g-4 mt-3">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3>Yaratıcılık</h3>
+                            <p>Her marka farklıdır ve bizim için her proje yeni bir hikaye demektir. Sıradanlıktan kaçınıyor, özgün ve akılda kalıcı içerikler üretiyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Ölçülebilir Sonuçlar</h3>
+                            <p>Sadece güzel içerikler üretmekle kalmıyor, her kampanyanın etkisini verilerle ölçüyoruz. Hedeflerinize ulaşmanız için somut adımlar atıyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>Şeffaflık & Güven</h3>
+                            <p>Müşterilerimizle açık iletişim kuruyoruz. Süreçleri şeffaf bir şekilde yönetiyor ve uzun vadeli işbirlikleri için güven temelli ilişkiler inşa ediyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <div class="stat-item">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Tamamlanan Proje</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Mutlu Müşteri</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Yıllık Deneyim</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stat-item">
+                        <div class="stat-number">%98</div>
+                        <div class="stat-label">Müşteri Memnuniyeti</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="vision-mission">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="vm-card">
+                        <h3><i class="fas fa-eye me-2"></i>Vizyonumuz</h3>
+                        <p>
+                            Türkiye'de dijital pazarlama sektöründe referans olarak gösterilen, markaların sosyal medya
+                            ve dijital platformlardaki başarı hikayelerini yazan bir ajans olmak. Teknoloji ve yaratıcılığı
+                            bir araya getirerek, her ölçekteki markanın dijital dünyada sesini duyurmasına yardımcı olmak
+                            istiyoruz.
+                        </p>
+                        <p>
+                            Sürekli gelişen dijital dünyada yenilikleri takip ediyor, müşterilerimize en güncel ve etkili
+                            çözümleri sunmayı hedefliyoruz.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="vm-card">
+                        <h3><i class="fas fa-bullseye me-2"></i>Misyonumuz</h3>
+                        <p>
+                            Markaların dijital platformlarda güçlü bir varlık oluşturmasını sağlamak. Sosyal medya yönetimi,
+                            içerik üretimi, video çekimleri ve reklam kampanyalarıyla markaların hedef kitlelerine ulaşmasını
+                            kolaylaştırıyor, ölçülebilir sonuçlar elde etmelerini sağlıyoruz.
+                        </p>
+                        <p>
+                            Her markaya özel stratejiler geliştiriyor, veriye dayalı analizlerle sürekli optimizasyon yapıyor
+                            ve müşterilerimizin dijital hedeflerine ulaşması için çalışıyoruz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

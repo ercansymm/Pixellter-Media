@@ -1,0 +1,1101 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Reklam Yönetimi";
+}
+
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 70px 0 50px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        line-height: 1.2;
+        color: rgb(240,119,2);
+    }
+
+    .hero-section p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb-custom a:hover {
+                color: rgb(240,119,2);
+                text-decoration: underline;
+            }
+
+        .breadcrumb-custom .active {
+            color: rgb(240,119,2);
+        }
+
+    /* Overview Section */
+    .overview-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 18px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            border-radius: 2px;
+        }
+
+    .overview-text {
+        font-size: 1rem;
+        color: #555;
+        line-height: 1.8;
+        margin-top: 25px;
+    }
+
+    /* Platforms Section */
+    .platforms-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .platform-card {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .platform-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .platform-card:hover .platform-logo {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .platform-logo {
+        width: 65px;
+        height: 65px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .platform-card h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .platform-card p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 18px;
+        font-size: 0.95rem;
+    }
+
+    .platform-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+    }
+
+        .platform-features li {
+            padding: 7px 0;
+            color: #555;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+            .platform-features li i {
+                color: rgb(240,119,2);
+                font-size: 0.75rem;
+                margin-right: 10px;
+                width: 14px;
+            }
+
+    /* Ad Types Section */
+    .ad-types-section {
+        padding: 60px 0;
+        background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .ad-type-box {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+        .ad-type-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+    .ad-type-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .ad-type-content {
+        padding: 25px;
+    }
+
+        .ad-type-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        }
+
+        .ad-type-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+        }
+
+    .ad-type-benefits {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .ad-type-benefits li {
+            padding: 6px 0;
+            color: #555;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+        }
+
+            .ad-type-benefits li i {
+                color: rgb(240,119,2);
+                font-size: 0.65rem;
+                margin-right: 8px;
+                width: 12px;
+            }
+
+    /* Features Section */
+    .features-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .feature-box {
+        background: white;
+        border-radius: 12px;
+        padding: 30px 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid transparent;
+        text-align: center;
+    }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(240,119,2,0.15);
+            border-color: rgb(240,119,2);
+        }
+
+            .feature-box:hover .feature-icon {
+                background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+                color: white;
+                transform: scale(1.1);
+            }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        background: #f8f9fa;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.5rem;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .feature-box h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 12px;
+    }
+
+    .feature-box p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Process Section */
+    .process-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+    }
+
+    .process-step {
+        position: relative;
+        padding: 25px 25px 25px 85px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+    }
+
+        .process-step:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transform: translateX(8px);
+        }
+
+            .process-step:hover .process-number {
+                transform: translateY(-50%) scale(1.1);
+            }
+
+    .process-number {
+        position: absolute;
+        top: 50%;
+        left: 25px;
+        transform: translateY(-50%);
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(240,119,2,0.3);
+        transition: all 0.3s ease;
+    }
+
+    .process-step h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Why Choose Section */
+    .why-choose-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: start;
+        margin-bottom: 20px;
+        padding: 18px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .benefit-item:hover {
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transform: translateX(5px);
+        }
+
+            .benefit-item:hover .benefit-check {
+                transform: scale(1.1);
+            }
+
+    .benefit-check {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 15px;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .benefit-item p {
+        margin: 0;
+        color: #555;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 3px;
+    }
+
+    /* ROI Section */
+    .roi-section {
+        padding: 60px 0;
+        background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+        color: white;
+    }
+
+        .roi-section .section-title {
+            color: white;
+        }
+
+            .roi-section .section-title::after {
+                background: linear-gradient(90deg, rgb(240,119,2), rgb(255,140,30));
+            }
+
+    .roi-box {
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+        padding: 30px 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+    }
+
+        .roi-box:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgb(240,119,2);
+            transform: translateY(-5px);
+        }
+
+            .roi-box:hover .roi-icon {
+                transform: scale(1.1);
+            }
+
+    .roi-icon {
+        font-size: 2.5rem;
+        margin-bottom: 18px;
+        color: rgb(240,119,2);
+        transition: all 0.3s ease;
+    }
+
+    .roi-box h5 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .roi-box p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #2c2c2c;
+        }
+
+        .cta-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+    .cta-btn {
+        background: linear-gradient(135deg, rgb(240,119,2), rgb(255,140,30));
+        color: white;
+        padding: 14px 40px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(240,119,2,0.3);
+        border: none;
+    }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240,119,2,0.4);
+            color: white;
+        }
+    /* Responsive Adjustments */
+    .hero-section h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .hero-section p {
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .process-step {
+        padding: 25px;
+        padding-left: 85px;
+    }
+
+    @@media (max-width: 992px) {
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .overview-section, .platforms-section, .ad-types-section, .features-section, .process-section, .why-choose-section, .roi-section {
+            padding: 50px 0;
+        }
+
+        .cta-section {
+            padding: 50px 0;
+        }
+
+        .platform-logo {
+            width: 60px;
+            height: 60px;
+            font-size: 1.8rem;
+        }
+
+        .ad-type-image {
+            height: 160px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .roi-icon {
+            font-size: 2.2rem;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 50px 0 35px;
+        }
+
+        .overview-section, .platforms-section, .ad-types-section, .features-section, .process-section, .why-choose-section, .roi-section {
+            padding: 40px 0;
+        }
+
+        .cta-section {
+            padding: 45px 0;
+        }
+
+        .process-step {
+            padding: 70px 20px 20px 20px;
+        }
+
+        .process-number {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+        }
+
+        .platform-logo {
+            width: 55px;
+            height: 55px;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .platform-card {
+            padding: 25px 20px;
+        }
+
+            .platform-card h4 {
+                font-size: 1.1rem;
+            }
+
+            .platform-card p {
+                font-size: 0.9rem;
+            }
+
+        .platform-features li {
+            font-size: 0.85rem;
+            padding: 6px 0;
+        }
+
+        .ad-type-image {
+            height: 150px;
+        }
+
+        .ad-type-content {
+            padding: 20px;
+        }
+
+            .ad-type-content h4 {
+                font-size: 1.1rem;
+            }
+
+            .ad-type-content p {
+                font-size: 0.9rem;
+            }
+
+        .ad-type-benefits li {
+            font-size: 0.8rem;
+            padding: 5px 0;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+            padding: 25px 20px;
+        }
+
+            .feature-box h4 {
+                font-size: 1.1rem;
+            }
+
+            .feature-box p {
+                font-size: 0.9rem;
+            }
+
+        .roi-box {
+            padding: 25px 20px;
+        }
+
+        .roi-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .roi-box h5 {
+            font-size: 1.05rem;
+        }
+
+        .roi-box p {
+            font-size: 0.85rem;
+        }
+
+        .benefit-check {
+            width: 28px;
+            height: 28px;
+            font-size: 0.8rem;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+            .benefit-item p {
+                font-size: 0.9rem;
+            }
+
+        .cta-section h2 {
+            font-size: 1.6rem;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            padding: 0 15px;
+        }
+
+        .cta-btn {
+            padding: 12px 35px;
+            font-size: 0.95rem;
+        }
+
+        .section-title::after {
+            width: 45px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .hero-section {
+            padding: 40px 0 30px;
+        }
+
+        .breadcrumb-custom {
+            font-size: 0.85rem;
+        }
+
+        .overview-section, .platforms-section, .ad-types-section, .features-section, .process-section, .why-choose-section, .roi-section {
+            padding: 35px 0;
+        }
+
+        .overview-text {
+            font-size: 0.95rem;
+        }
+
+        .platform-logo {
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+        }
+
+        .platform-card {
+            padding: 20px 15px;
+        }
+
+        .platform-features li {
+            font-size: 0.8rem;
+        }
+
+        .ad-type-content {
+            padding: 18px;
+        }
+
+        .ad-type-benefits li {
+            font-size: 0.75rem;
+        }
+
+        .feature-box {
+            padding: 20px 15px;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+        }
+
+        .roi-box {
+            padding: 20px 15px;
+        }
+
+        .roi-icon {
+            font-size: 1.8rem;
+        }
+
+        .process-step {
+            padding: 65px 15px 15px 15px;
+            margin-bottom: 20px;
+        }
+
+            .process-step h5 {
+                font-size: 1.05rem;
+            }
+
+            .process-step p {
+                font-size: 0.9rem;
+            }
+
+        .cta-section {
+            padding: 40px 0;
+        }
+
+            .cta-section h2 {
+                font-size: 1.4rem;
+            }
+
+        .cta-btn {
+            padding: 11px 30px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Index", "Services")">Hizmetler</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Reklam Yönetimi</li>
+            </ol>
+        </nav>
+        <div class="hero-content">
+            <h1>Reklam Yönetimi</h1>
+            <p>Google Ads ve Meta Ads platformlarında ROI odaklı reklam kampanyalarıyla işletmenizi büyütüyor, her kuruşun karşılığını ölçülebilir sonuçlarla gösteriyoruz.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Overview Section -->
+<div class="overview-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Performans Odaklı Reklam Yönetimi</h2>
+                <div class="overview-text">
+                    <p>Dijital reklamcılık, doğru strateji ve sürekli optimizasyon gerektiren bir süreçtir. Sadece reklam vermek yetmez; hedef kitlenizi doğru analiz etmek, bütçenizi verimli kullanmak ve sürekli test ederek kampanyalarınızı optimize etmek gerekir.</p>
+                    <p class="mt-3">Deneyimli ekibimiz, Google Ads ve Meta Ads (Facebook & Instagram) platformlarında ROI odaklı kampanyalar yürütüyor. Her kampanyayı detaylı analiz ediyor, A/B testleri yapıyor ve sürekli optimizasyon ile reklam bütçenizden maksimum verimi almanızı sağlıyoruz.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                     alt="Reklam Yönetimi" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Platforms Section -->
+<div class="platforms-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Reklam Platformlarımız</h2>
+            <p class="text-secondary mt-4">En etkili dijital reklam platformlarında profesyonel yönetim</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="platform-card">
+                    <div class="platform-logo">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <h4>Google Ads</h4>
+                    <p>Dünyanın en büyük arama motoru ve display ağında hedef kitlenize ulaşın.</p>
+                    <ul class="platform-features">
+                        <li><i class="fas fa-chevron-right"></i> Arama Ağı Reklamları (Search Ads)</li>
+                        <li><i class="fas fa-chevron-right"></i> Google Display Network</li>
+                        <li><i class="fas fa-chevron-right"></i> Google Shopping Reklamları</li>
+                        <li><i class="fas fa-chevron-right"></i> YouTube Video Reklamları</li>
+                        <li><i class="fas fa-chevron-right"></i> Remarketing Kampanyaları</li>
+                        <li><i class="fas fa-chevron-right"></i> Performance Max Kampanyaları</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="platform-card">
+                    <div class="platform-logo">
+                        <i class="fab fa-meta"></i>
+                    </div>
+                    <h4>Meta Ads (Facebook & Instagram)</h4>
+                    <p>Milyarlarca kullanıcıya ulaşan sosyal medya platformlarında etkili reklamlar.</p>
+                    <ul class="platform-features">
+                        <li><i class="fas fa-chevron-right"></i> Facebook Feed & Story Reklamları</li>
+                        <li><i class="fas fa-chevron-right"></i> Instagram Feed & Story Reklamları</li>
+                        <li><i class="fas fa-chevron-right"></i> Instagram Reels Reklamları</li>
+                        <li><i class="fas fa-chevron-right"></i> Carousel & Collection Ads</li>
+                        <li><i class="fas fa-chevron-right"></i> Lead Generation Kampanyaları</li>
+                        <li><i class="fas fa-chevron-right"></i> Lookalike & Custom Audiences</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ad Types Section -->
+<div class="ad-types-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Reklam Türlerimiz</h2>
+            <p class="text-secondary mt-4">Hedeflerinize uygun reklam formatları</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="ad-type-box">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80"
+                         alt="Arama Reklamları" class="ad-type-image">
+                    <div class="ad-type-content">
+                        <h4>Arama Reklamları (Search Ads)</h4>
+                        <p>Google'da arama yapan, satın almaya hazır müşterilere tam zamanında ulaşın.</p>
+                        <ul class="ad-type-benefits">
+                            <li><i class="fas fa-chevron-right"></i> Yüksek niyetli müşterilere erişim</li>
+                            <li><i class="fas fa-chevron-right"></i> Kelime bazlı hedefleme</li>
+                            <li><i class="fas fa-chevron-right"></i> Hemen tıklama ve dönüşüm</li>
+                            <li><i class="fas fa-chevron-right"></i> Maliyet kontrolü (CPC)</li>
+                            <li><i class="fas fa-chevron-right"></i> Coğrafi hedefleme seçenekleri</li>
+                            <li><i class="fas fa-chevron-right"></i> Responsive arama reklamları</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="ad-type-box">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
+                         alt="Shopping Reklamları" class="ad-type-image">
+                    <div class="ad-type-content">
+                        <h4>Shopping Reklamları (Ürün)</h4>
+                        <p>E-ticaret sitenizin ürünlerini görsel olarak sergileyin ve satışlarınızı artırın.</p>
+                        <ul class="ad-type-benefits">
+                            <li><i class="fas fa-chevron-right"></i> Görsel ürün gösterimi</li>
+                            <li><i class="fas fa-chevron-right"></i> Fiyat ve stok bilgisi</li>
+                            <li><i class="fas fa-chevron-right"></i> Yüksek dönüşüm oranı</li>
+                            <li><i class="fas fa-chevron-right"></i> Google Merchant Center entegrasyonu</li>
+                            <li><i class="fas fa-chevron-right"></i> Otomatik ürün feed yönetimi</li>
+                            <li><i class="fas fa-chevron-right"></i> Dinamik remarketing desteği</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Hizmet Özelliklerimiz</h2>
+            <p class="text-secondary mt-4">Kapsamlı reklam yönetimi ile başarıya ulaşın</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h4>Hedef Kitle Analizi</h4>
+                    <p>Müşteri profilinizi detaylı analiz ediyor, en uygun hedef kitle segmentlerini belirliyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4>A/B Test & Optimizasyon</h4>
+                    <p>Sürekli test yaparak en iyi performansı gösteren reklam varyasyonlarını belirliyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h4>Bütçe Yönetimi</h4>
+                    <p>Reklam bütçenizi optimize ediyor, her kuruşu en verimli şekilde kullanıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Detaylı Raporlama</h4>
+                    <p>Haftalık ve aylık performans raporları ile kampanya sonuçlarını şeffaf şekilde paylaşıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <h4>Remarketing</h4>
+                    <p>Web sitenizi ziyaret eden ancak dönüşüm sağlamayan kullanıcıları yeniden hedefliyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Dönüşüm İzleme</h4>
+                    <p>Google Analytics ve Pixel entegrasyonu ile tüm dönüşümleri detaylı takip ediyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Process Section -->
+<div class="process-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Çalışma Sürecimiz</h2>
+            <p class="text-secondary mt-4">Sistematik yaklaşımla başarıya giden yol</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h5>İşletme & Pazar Analizi</h5>
+                    <p>İşletmenizi, ürünlerinizi, hedeflerinizi ve rakiplerinizi detaylı şekilde analiz ediyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h5>Strateji Geliştirme</h5>
+                    <p>Hedef kitlenizi belirliyoruz, kampanya stratejisi ve bütçe planlaması yapıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h5>Kampanya Kurulumu</h5>
+                    <p>Reklam hesaplarını oluşturuyor, pixel kurulumları yapıyor ve kampanyaları hazırlıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h5>İçerik & Görsel Hazırlığı</h5>
+                    <p>Dikkat çekici reklam metinleri ve görseller hazırlayarak onayınıza sunuyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">5</div>
+                    <h5>Kampanya Yayına Alma</h5>
+                    <p>Tüm ayarlar onaylandıktan sonra kampanyaları canlı yayına alıyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">6</div>
+                    <h5>İzleme & Optimizasyon</h5>
+                    <p>Günlük performans takibi yapıyor, sürekli test ve optimizasyon ile sonuçları iyileştiriyoruz.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">7</div>
+                    <h5>Raporlama & İyileştirme</h5>
+                    <p>Düzenli raporlar sunuyor, veriye dayalı kararlar alarak stratejimizi geliştiriyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Section -->
+<div class="why-choose-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="section-title">Neden Bizi Tercih Etmelisiniz?</h2>
+                <p class="text-secondary mt-4 mb-4">Reklam yönetiminde fark yaratan avantajlarımız</p>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Sertifikalı Uzmanlar:</strong> Google Ads ve Meta Blueprint sertifikalı profesyonel ekibimiz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Şeffaf Raporlama:</strong> Tüm metrikleri ve harcamaları detaylı şekilde raporluyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Sürekli Optimizasyon:</strong> Kampanyalarınızı günlük takip ediyor ve sürekli iyileştiriyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Ölçülebilir Sonuçlar:</strong> Her kampanyanın ROI'sini net şekilde hesaplıyor ve sunuyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Esnek Bütçe:</strong> Her ölçekte işletmeye uygun, esnek bütçe planlaması yapıyoruz.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <p><strong>Hızlı İletişim:</strong> Sorularınız için her zaman ulaşılabilir ve hızlı destek sağlıyoruz.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                     alt="ROI Odaklı Reklam" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section">
+    <div class="container">
+        <h2>Reklam Bütçenizden Maksimum Verimi Alın!</h2>
+        <p>Ücretsiz reklam analizi ve strateji görüşmesi için hemen iletişime geçin. Kampanyalarınızı birlikte optimize edelim.</p>
+        <a href="@Url.Action("Index", "Contact")" class="cta-btn">Ücretsiz Teklif Alın</a>
+    </div>
+</div>
